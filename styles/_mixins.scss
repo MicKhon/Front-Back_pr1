@@ -1,0 +1,45 @@
+@use 'sass:color';
+
+@mixin flex($dir: row, $align: center, $justify: center) {
+  display: flex;
+  flex-direction: $dir;
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin badge($bg, $color: #fff) {
+  display: inline-block;
+  padding: 4px 10px;
+  background: $bg;
+  color: $color;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+@mixin btn-base($bg, $color: #fff) {
+  display: inline-block;
+  padding: 12px 0;
+  width: 100%;
+  background: $bg;
+  color: $color;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.15s ease;
+
+  &:hover {
+    background: color.adjust($bg, $lightness: -10%);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
